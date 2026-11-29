@@ -6,7 +6,6 @@ Project for the **IEEE Open Silicon** call (Tiny Tapeout, GlobalFoundries GF180 
 
 Authors: Adán Cruz Peña and Dr. Aldo Eleazar Pérez Ramos, who shared the original code.
 
-It is the same `PPM_16` v5 modulator submitted to Silicluster v3, with unchanged logic. The information bit always comes from the internal source (PN + PSModule).
 
 - Project datasheet: [docs/info.md](docs/info.md)
 - Tile top module: `tt_um_ppm16` (`src/project.v`), 1x1, 10 MHz clock.
