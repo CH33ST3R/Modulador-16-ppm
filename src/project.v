@@ -1,11 +1,7 @@
 /*
- * Copyright (c) 2026 Adan Cruz Pena, Dr. Aldo Eleazar Perez Ramos
- * SPDX-License-Identifier: Apache-2.0
- *
+
  * 16-PPM Modulator for IR-UWB Systems Using a Convolutional Encoder.
- * Tiny Tapeout wrapper for the core tt_um_ppm16_PPM_16 (v5, Silicluster v3).
- * Original code shared by Dr. Aldo Eleazar Perez Ramos.
- * Every module name starts with tt_um_ppm16.
+
  *
  * Inputs (ui_in):
  *   ui[0] SelP[0]     probability of Bitp = 1:
