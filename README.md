@@ -1,45 +1,46 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Modulador 16-PPM para sistemas IR-UWB utilizando codificador convolucional
+# 16-PPM Modulator for IR-UWB Systems Using a Convolutional Encoder
 
-Proyecto para la convocatoria **IEEE Open Silicon** (Tiny Tapeout, shuttle GlobalFoundries GF180, TTGF26c).
-Autores: Adán Cruz Peña y Dr. Aldo Eleazar Pérez Ramos, quien compartió los códigos originales.
+Project for the **IEEE Open Silicon** call (Tiny Tapeout, GlobalFoundries GF180 shuttle, TTGF26c).
 
-Es el mismo modulador `PPM_16` v5 enviado a Silicluster v3, sin cambios en su lógica. El bit de información sale siempre de la fuente interna (PN + PSModule).
+Authors: Adán Cruz Peña and Dr. Aldo Eleazar Pérez Ramos, who shared the original code.
 
-- Hoja de datos del proyecto: [docs/info.md](docs/info.md)
-- Top del tile: `tt_um_ppm16` (`src/project.v`), 1x1, reloj de 10 MHz.
-- Todos los módulos llevan el prefijo `tt_um_ppm16` (por ejemplo `tt_um_ppm16_cc_Module_2`).
+It is the same `PPM_16` v5 modulator submitted to Silicluster v3, with unchanged logic. The information bit always comes from the internal source (PN + PSModule).
 
-## Archivos
+- Project datasheet: [docs/info.md](docs/info.md)
+- Tile top module: `tt_um_ppm16` (`src/project.v`), 1x1, 10 MHz clock.
+- Every module name starts with `tt_um_ppm16` (for example `tt_um_ppm16_cc_Module_2`).
 
-| Archivo | Contenido |
+## Files
+
+| File | Contents |
 |---|---|
-| `src/project.v` | Envoltura de Tiny Tapeout: pines `ui/uo/uio`, `rst_n` (activo en bajo) → `RST` |
-| `src/PPM_16.v` | `tt_um_ppm16_PPM_16`, top del núcleo: PN + PSModule + codificador + decoder + P2S |
-| `src/PN_Module.v`, `ShiftRegister.v`, `aZero.v` | LFSR de 24 bits (tomas 0, 1, 2, 7) |
-| `src/PSModule.v`, `EventCounter4.v`, `registro.v`, `ProbaSelec.v` | Fuente con probabilidad seleccionable y `Y4CLK` |
-| `src/cc_Module_2.v`, `Register3Bits.v` | Codificador convolucional (circuitos 1 a 4) |
-| `src/decoder4_16.v`, `P2SRegister.v` | Símbolo de 16 ranuras y salida serial |
-| `test/test.py` | Testbench de cocotb con modelo de referencia ciclo a ciclo (RTL y GL) |
+| `src/project.v` | Tiny Tapeout wrapper: `ui/uo/uio` pins, `rst_n` (active low) → `RST` |
+| `src/PPM_16.v` | `tt_um_ppm16_PPM_16`, core top: PN + PSModule + encoder + decoder + P2S |
+| `src/PN_Module.v`, `ShiftRegister.v`, `aZero.v` | 24-bit LFSR (taps 0, 1, 2, 7) |
+| `src/PSModule.v`, `EventCounter4.v`, `registro.v`, `ProbaSelec.v` | Source with selectable probability and `Y4CLK` |
+| `src/cc_Module_2.v`, `Register3Bits.v` | Convolutional encoder (circuits 1 to 4) |
+| `src/decoder4_16.v`, `P2SRegister.v` | 16-slot symbol and serial output |
+| `test/test.py` | cocotb testbench with a cycle-accurate reference model (RTL and GL) |
 
-## Pines
+## Pinout
 
-| Pin | Señal | | Pin | Señal |
+| Pin | Signal | | Pin | Signal |
 |---|---|---|---|---|
 | ui[1:0] | SelP[1:0] | | uo[3:0] | oArrBits[3:0] |
 | ui[2] | S | | uo[4] | oSLF[0] (z2) |
 | ui[4:3] | OPselector[1:0] | | uo[5] | oSLF[1] (z1) |
-| ui[7:5] | sin uso | | uo[6] | tx |
+| ui[7:5] | unused | | uo[6] | tx |
 | | | | uo[7] | tx_done |
-| | | | uio[0] | Bitpro (salida) |
-| | | | uio[1] | Y4CLK (salida) |
+| | | | uio[0] | Bitpro (output) |
+| | | | uio[1] | Y4CLK (output) |
 
-## Simulación local
+## Local simulation
 
 ```sh
 cd test
 make -B            # RTL
 ```
 
-Debe terminar con `TESTS=4 PASS=4 FAIL=0`.
+It should end with `TESTS=4 PASS=4 FAIL=0`.

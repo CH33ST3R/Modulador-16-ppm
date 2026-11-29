@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        "Modulador 16-PPM para sistemas IR-UWB utilizando codificador convolucional"      # Project title
+  title:        "16-PPM Modulator for IR-UWB Systems Using a Convolutional Encoder"      # Project title
   author:       "Adan Cruz Pena, Dr. Aldo Eleazar Perez Ramos"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "16-PPM modulator for IR-UWB systems using a convolutional encoder, with an internal 24-bit PN source of selectable probability"      # One line description of what your project does
