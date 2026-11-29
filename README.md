@@ -17,7 +17,7 @@ Authors: Adán Cruz Peña and Dr. Aldo Eleazar Pérez Ramos, who shared the orig
 |---|---|
 | `src/project.v` | Tiny Tapeout wrapper: `ui/uo/uio` pins, `rst_n` (active low) → `RST` |
 | `src/PPM_16.v` | `tt_um_ppm16_PPM_16`, core top: PN + PSModule + encoder + decoder + P2S |
-| `src/PN_Module.v`, `ShiftRegister.v`, `aZero.v` | 24-bit LFSR (taps 0, 1, 2, 7) |
+| `src/PN_Module.v`, `ShiftRegister.v`, `aZero.v` | 24-bit LFSR |
 | `src/PSModule.v`, `EventCounter4.v`, `registro.v`, `ProbaSelec.v` | Source with selectable probability and `Y4CLK` |
 | `src/cc_Module_2.v`, `Register3Bits.v` | Convolutional encoder (circuits 1 to 4) |
 | `src/decoder4_16.v`, `P2SRegister.v` | 16-slot symbol and serial output |
