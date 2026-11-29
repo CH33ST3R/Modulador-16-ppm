@@ -1,10 +1,10 @@
 ## How it works
 
-**16-PPM Modulator for IR-UWB Systems Using a Convolutional Encoder.** It is the same design submitted to the Silicluster v3 call (version 5), wrapped for Tiny Tapeout. The original code was shared by Dr. Aldo Eleazar Pérez Ramos. Everything runs from the single `clk` input (designed and tested at 10 MHz), and `rst_n` is an asynchronous reset, active low.
+**16-PPM Modulator for IR-UWB Systems Using a Convolutional Encoder.** 
 
 The signal chain is:
 
-1. **PN source.** A 24-bit LFSR (x^24 + x^23 + x^22 + x^17 + 1, period 2^24 - 1) with a lock-up detector that injects a `1` after reset.
+1. **PN source.** A 24-bit LFSR with a lock-up detector that injects a `1` after reset.
 2. **Probability selector (PSModule).** Every 4 clocks (`Y4CLK`), four LFSR bits are registered and used as the index into a constant 16-bit vector. `SelP` picks how many ones the vector has, so the information bit `Bitpro` is `1` with probability 1/16, 1/8, 1/4 or 1/2. The information bit always comes from this internal source.
 3. **Convolutional encoder.** It advances on `Y4CLK` and has four circuits, selected with `OPsel` and with feedback enabled by `S`:
    - circuits 1 to 3 produce a 4-bit word (`ArrBits`) that sets the pulse position;
