@@ -4,7 +4,7 @@
 
 Project for the **IEEE Open Silicon** call (Tiny Tapeout, GlobalFoundries GF180 shuttle, TTGF26c).
 
-Authors: Adán Cruz Peña and Dr. Aldo Eleazar Pérez Ramos, who shared the original code.
+Authors: Adan Cruz Peña, Dr. Aldo Eleazar Pérez Ramos and Salvador Villarreal Reyes, who shared the original code.
 
 
 - Project datasheet: [docs/info.md](docs/info.md)
