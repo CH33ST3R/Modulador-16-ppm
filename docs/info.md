@@ -15,6 +15,7 @@ The transmitter architecture consists of the following processing stages:
 4. **4-to-16 decoder and parallel-to-serial register.** The 4-bit word is mapped to a 16-slot PPM symbol containing a single active slot. The resulting symbol is transmitted serially through TX, one slot per clock cycle, starting with the least significant bit (LSB). The TX_DONE signal is asserted during the last slot (slot 15), and the next symbol is loaded into the shift register at the corresponding clock edge.
 
 The Y4CLK signal is a single-clock-cycle pulse generated every four clock cycles. Every fourth Y4CLK pulse coincides with the assertion of TX_DONE. Consequently, the convolutional encoder processes four information bits per 16-slot PPM symbol, and the 4-bit output word corresponding to the fourth information bit determines the transmitted pulse position.
+References -> [1] https://doi.org/10.3390/electronics11213496 [2] https://doi.org/10.1002/tee.22178
 
 ## How to test
 
