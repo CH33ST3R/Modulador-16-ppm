@@ -1,6 +1,6 @@
 ## How it works
 
-**16-PPM Transmitter for IR-UWB Systems with Configurable SLS-Free and SLF-Free Convolutional Encoders.** 
+**16-PPM Transmitter for IR-UWB Systems with Configurable SLS and SLF Convolutional Encoders.** 
 
 The transmitter architecture consists of the following processing stages:
 
