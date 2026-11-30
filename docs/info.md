@@ -1,32 +1,37 @@
 ## How it works
 
-**16-PPM Modulator for IR-UWB Systems Using a Convolutional Encoder.** 
+**16-PPM Transmitter for IR-UWB Systems with Configurable SLS-Free and SLF-Free Convolutional Encoders.** 
 
-The signal chain is:
+The transmitter architecture consists of the following processing stages:
 
-1. **PN source.** A 24-bit LFSR with a lock-up detector that injects a `1` after reset.
-2. **Probability selector (PSModule).** Every 4 clocks (`Y4CLK`), four LFSR bits are registered and used as the index into a constant 16-bit vector. `SelP` picks how many ones the vector has, so the information bit `Bitpro` is `1` with probability 1/16, 1/8, 1/4 or 1/2. The information bit always comes from this internal source.
-3. **Convolutional encoder.** It advances on `Y4CLK` and has four circuits, selected with `OPsel` and with feedback enabled by `S`:
-   - circuits 1 to 3 produce a 4-bit word (`ArrBits`) that sets the pulse position;
-   - circuit 4 is a rate 1/2 recursive encoder (feedforward (27,31) octal, feedback (23) octal), and its output appears only on `SLF_z1` and `SLF_z2`. In this mode `ArrBits = 0000`.
-4. **4-to-16 decoder and parallel-to-serial register.** The word becomes a 16-slot symbol, which is sent on `TX` one slot per clock, LSB first. `TX_DONE` is high during the last slot (15), and the next symbol is loaded on that clock edge.
+1. **PN source.** A 24-bit linear feedback shift register (LFSR) generates a pseudo-random binary sequence and incorporates a lock-up detection mechanism that injects a logic '1' after reset to prevent the all-zero state.
 
-`Y4CLK` is a one-cycle pulse every 4 clocks, and its 4th pulse coincides with `TX_DONE`. The encoder takes 4 bits per 16-slot symbol, and the word of the 4th bit is the one transmitted.
+2. **Probability selector (PSModule).** Every four clock cycles, triggered by Y4CLK, four LFSR bits are registered and used as an index into a predefined 16-bit vector. The SelP signal determines the number of logic '1's in this vector, allowing the information bit (Bitpro) to take a logic '1' value with a nominal probability of 1/16, 1/8, 1/4, or 1/2. The information bit is generated exclusively by this internal source.
+
+3. **Convolutional encoder.** The encoder updates its state on each Y4CLK pulse and supports four circuit configurations, selected through OPsel. The feedback path is enabled through the control signal S.
+	* Circuits 1–3: Generate a 4-bit output word (ArrBits) that determines the pulse position within the 16-PPM symbol.
+	* Circuit 4: Implements a rate-1/2 recursive convolutional encoder with feedforward generator polynomials (27, 31) and a feedback polynomial (23), all expressed in octal notation. The encoded outputs are available exclusively through SLF_z1 and SLF_z2. In this configuration, ArrBits is set to 0000.
+
+4. **4-to-16 decoder and parallel-to-serial register.** The 4-bit word is mapped to a 16-slot PPM symbol containing a single active slot. The resulting symbol is transmitted serially through TX, one slot per clock cycle, starting with the least significant bit (LSB). The TX_DONE signal is asserted during the last slot (slot 15), and the next symbol is loaded into the shift register at the corresponding clock edge.
+
+The Y4CLK signal is a single-clock-cycle pulse generated every four clock cycles. Every fourth Y4CLK pulse coincides with the assertion of TX_DONE. Consequently, the convolutional encoder processes four information bits per 16-slot PPM symbol, and the 4-bit output word corresponding to the fourth information bit determines the transmitted pulse position.
 
 ## How to test
 
-1. Set the clock to 10 MHz, or lower, and pulse `rst_n` low.
-2. Select the configuration with the `ui` switches:
+1. Set the clock frequency to 10 MHz or lower and apply an active-low reset pulse to rst_n.
+2. Configure the transmitter using the ui input switches according to the following table:
 
 | Input | Function |
 |-------|----------|
-| `SelP1 SelP0` | 00 = 1/16, 01 = 1/8, 10 = 1/4, 11 = 1/2 |
-| `S` | 1 = encoder feedback on |
-| `OPsel1 OPsel0` | 00 = circuit 1, 01 = circuit 2, 10 = circuit 3, 11 = circuit 4 (SLF) |
+| 'SelP1 SelP0' | Information-bit probability selection: 00 = 1/16, 01 = 1/8, 10 = 1/4, 11 = 1/2 |
+| 'S' | Convolutional encoder feedback control: 0 = disabled, 1 = enabled |
+| 'OPsel1 OPsel0' | Encoder configuration selection: 00 = Circuit 1, 01 = Circuit 2, 10 = Circuit 3, 11 = Circuit 4 (SLF) |
 
-3. Watch `TX` and `TX_DONE` on an oscilloscope or logic analyser. Exactly one pulse appears in each 16-slot frame, at the slot given by `ArrBits`, except for the first frame after reset, which is empty.
-4. The PN sequence restarts at every reset, so the output is repeatable. Example (`SelP = 11`, `S = 1`, circuit 1): after reset, symbols 1 to 8 carry their pulse in slots 8, 11, 8, 4, 1, 4, 9 and 14.
-5. To measure the selected probability, count the ones on `Bitpro` at each `Y4CLK` pulse.
+3. Monitor the TX and TX_DONE signals using an oscilloscope or logic analyzer. Exactly one pulse should appear within each 16-slot frame, at the position determined by ArrBits, except for the first frame immediately following reset, which contains no pulse.
+
+4. Verify the repeatability of the transmitted sequence. Since the PN generator restarts after every reset, the output sequence is deterministic for a given configuration. For example, with SelP = 11, S = 1, and Circuit 1 selected, the first eight non-empty symbols following reset contain pulses at slot positions 8, 11, 8, 4, 1, 4, 9, and 14, respectively.
+
+5. Verify the selected information-bit probability by sampling Bitpro at each Y4CLK pulse and calculating the ratio of logic '1's to the total number of samples over a sufficiently long observation interval.
 
 The cocotb testbench in `test/` compares every output against a cycle-accurate reference model.
 
