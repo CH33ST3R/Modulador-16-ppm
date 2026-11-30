@@ -1,11 +1,11 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# 16-PPM Modulator for IR-UWB Systems Using a Convolutional Encoder
+# 16-PPM Transmitter for IR-UWB Systems with Configurable SLS-Free and SLF-Free Convolutional Encoders
 
 Project for the **IEEE Open Silicon** call (Tiny Tapeout, GlobalFoundries GF180 shuttle, TTGF26c).
 
-Authors: Adan Cruz Peña, Dr. Aldo Eleazar Pérez Ramos and Salvador Villarreal Reyes, who shared the original code.
-
+Authors: Adan Cruz Peña, Aldo Eleazar Pérez Ramos and Salvador Villarreal Reyes, who shared the original code.
+References -> [1] https://doi.org/10.3390/electronics11213496 [2] https://doi.org/10.1002/tee.22178
 
 - Project datasheet: [docs/info.md](docs/info.md)
 - Tile top module: `tt_um_ppm16` (`src/project.v`), 1x1, 10 MHz clock.
