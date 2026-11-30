@@ -1,6 +1,6 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# 16-PPM Transmitter for IR-UWB Systems with Configurable SLS-Free and SLF-Free Convolutional Encoders
+# 16-PPM Transmitter for IR-UWB Systems with Configurable SLS and SLF Convolutional Encoders
 
 Project for the **IEEE Open Silicon** call (Tiny Tapeout, GlobalFoundries GF180 shuttle, TTGF26c).
 
