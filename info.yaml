@@ -1,9 +1,9 @@
 # Tiny Tapeout project information
 project:
-  title:        "16-PPM Transmitter for IR-UWB Systems with Configurable SLS-Free and SLF-Free Convolutional Encoders"      # Project title
+  title:        "16-PPM Transmitter for IR-UWB Systems with Configurable SLS and SLF Convolutional Encoders"      # Project title
   author:       "Adan Cruz Pena, Dr. Aldo Eleazar Perez Ramos, Salvador Villarreal Reyes"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "16-PPM modulator for IR-UWB systems using a convolutional encoder, with an internal 24-bit PN source of selectable probability"      # One line description of what your project does
+  description:  "16-PPM Transmitter for IR-UWB Systems with Configurable SLS and SLF Convolutional Encoders"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     10000000       # Clock frequency in Hz (or 0 if not applicable)
 
